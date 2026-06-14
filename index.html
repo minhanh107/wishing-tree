@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cây Ước Nguyện - Lời chúc cho em</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <!-- Audio Permission Modal -->
+  <div class="audio-permission-modal" id="audioModal">
+    <div class="audio-modal-content">
+      <h2>🎵 Cho phép Âm Thanh</h2>
+      <p>Hãy bật âm thanh để trải nghiệm âm nhạc đầy đủ</p>
+      <button id="allowAudioBtn" class="allow-audio-btn">Cho Phép Âm Thanh</button>
+    </div>
+  </div>
+
+  <!-- Background Music (Auto-play on load) -->
+  <div class="music-control" id="musicControl" title="Bật/Tắt nhạc nền">
+    <i class="fas fa-music"></i>
+    <audio id="bgMusic" loop playsinline volume="0.4">
+      <source src="music.m4a" type="audio/mp4">
+      <source src="music.m4a" type="audio/aac">
+    </audio>
+  </div>
+
+  <!-- Twinkling Starry Canvas Background -->
+  <canvas id="starryCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header Message -->
+    <header class="app-header">
+      <h1 class="title-main">Cây ước nguyện - Na chạm vào lời chúc treo trên cây điii...</h1>
+    </header>
+
+    <!-- Interactive Tree Scene -->
+    <div class="scene-container">
+      
+      <!-- The Wishing Tree (SVG base with animated components) -->
+      <div class="tree-wrapper">
+        <svg id="wishingTree" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Glow Filters -->
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            
+            <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+
+            <!-- Gradients -->
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4d3227" />
+              <stop offset="50%" stop-color="#3b241c" />
+              <stop offset="100%" stop-color="#21120b" />
+            </linearGradient>
+
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#4a7c59" stop-opacity="0.85" />
+              <stop offset="60%" stop-color="#2a5c39" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#123019" stop-opacity="0.6" />
+            </linearGradient>
+            
+            <linearGradient id="leafGradGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#76b885" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#347243" stop-opacity="0.7" />
+            </linearGradient>
+
+            <linearGradient id="tagGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff8eb" />
+              <stop offset="100%" stop-color="#ffd599" />
+            </linearGradient>
+          </defs>
+
+          <!-- Tree Roots & Ground base -->
+          <path d="M 320 600 Q 400 580 480 600 Q 430 550 400 550 Q 370 550 320 600" fill="url(#trunkGrad)" />
+          <path d="M 220 600 Q 350 560 400 560 Q 450 560 580 600" stroke="#1d3027" stroke-width="15" fill="none" opacity="0.3" filter="url(#softGlow)" />
+
+          <!-- Main Tree Trunk & Branches -->
+          <!-- Trunk -->
+          <path class="tree-trunk" d="M 370 600 Q 360 470 410 400 T 470 230 Q 480 180 430 150 Q 400 130 380 160 Q 360 180 340 180 Q 280 180 230 250" fill="none" stroke="#4a2f22" stroke-width="45" stroke-linecap="round" />
+          <path class="tree-trunk-detail" d="M 405 590 Q 395 480 435 410 T 485 240" fill="none" stroke="#664638" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+          <path class="tree-trunk-detail-2" d="M 350 600 Q 345 520 380 450" fill="none" stroke="#21120b" stroke-width="8" stroke-linecap="round" opacity="0.5" />
+
+          <!-- Branch Left -->
+          <path class="tree-branch-left" d="M 390 440 Q 300 420 250 340 Q 220 300 170 300" fill="none" stroke="#4a2f22" stroke-width="22" stroke-linecap="round" />
+          <path class="tree-sub-branch-l1" d="M 280 400 Q 220 380 190 320" fill="none" stroke="#4a2f22" stroke-width="12" stroke-linecap="round" />
+          <path class="tree-sub-branch-l2" d="M 230 320 Q 200 270 210 220" fill="none" stroke="#4a2f22" stroke-width="8" stroke-linecap="round" />
+
+          <!-- Branch Right -->
+          <path class="tree-branch-right" d="M 440 330 Q 560 300 620 220 Q 640 185 680 180" fill="none" stroke="#4a2f22" stroke-width="18" stroke-linecap="round" />
+          <path class="tree-sub-branch-r1" d="M 500 310 Q 580 280 610 240 Q 625 210 590 190" fill="none" stroke="#4a2f22" stroke-width="10" stroke-linecap="round" />
+          <path class="tree-sub-branch-r2" d="M 540 250 Q 590 200 640 200" fill="none" stroke="#4a2f22" stroke-width="7" stroke-linecap="round" />
+
+          <!-- Foliage (Foliage clouds with organic path shapes and soft animations) -->
+          <g class="foliage-group" filter="url(#softGlow)">
+            <!-- Left canopy -->
+            <path class="leaf-cluster leaf-c1" d="M 120 300 a 60 60 0 0 1 80 -40 a 70 70 0 0 1 110 0 a 60 60 0 0 1 70 40 a 50 50 0 0 1 -40 70 a 70 70 0 0 1 -110 20 a 60 60 0 0 1 -110 -90 Z" fill="url(#leafGrad)" />
+            <path class="leaf-cluster-highlight" d="M 140 280 a 40 40 0 0 1 60 -20 a 50 50 0 0 1 80 0 a 45 45 0 0 1 50 30 a 35 35 0 0 1 -30 50 a 50 50 0 0 1 -80 10 a 40 40 0 0 1 -80 -70 Z" fill="url(#leafGradGlow)" opacity="0.3" />
+
+            <!-- Top Left canopy -->
+            <path class="leaf-cluster leaf-c2" d="M 200 200 a 70 70 0 0 1 100 -50 a 80 80 0 0 1 130 10 a 70 70 0 0 1 60 70 a 60 60 0 0 1 -60 80 a 80 80 0 0 1 -140 -10 a 70 70 0 0 1 -90 -100 Z" fill="url(#leafGrad)" />
+
+            <!-- Center canopy -->
+            <path class="leaf-cluster leaf-c3" d="M 330 160 a 80 80 0 0 1 120 -40 a 90 90 0 0 1 140 20 a 80 80 0 0 1 60 90 a 70 70 0 0 1 -80 90 a 90 90 0 0 1 -160 -10 a 80 80 0 0 1 -80 -150 Z" fill="url(#leafGrad)" />
+            <path class="leaf-cluster-highlight" d="M 360 140 a 50 50 0 0 1 80 -30 a 60 60 0 0 1 90 15 a 50 50 0 0 1 40 60 a 45 45 0 0 1 -50 60 a 60 60 0 0 1 -110 -10 a 50 50 0 0 1 -50 -95 Z" fill="url(#leafGradGlow)" opacity="0.3" />
+
+            <!-- Right canopy -->
+            <path class="leaf-cluster leaf-c4" d="M 520 220 a 70 70 0 0 1 90 -40 a 80 80 0 0 1 110 10 a 70 70 0 0 1 60 60 a 60 60 0 0 1 -50 80 a 80 80 0 0 1 -130 10 a 70 70 0 0 1 -80 -120 Z" fill="url(#leafGrad)" />
+
+            <!-- Far Right canopy -->
+            <path class="leaf-cluster leaf-c5" d="M 620 180 a 50 50 0 0 1 70 -30 a 60 60 0 0 1 80 10 a 50 50 0 0 1 40 50 a 45 45 0 0 1 -40 60 a 60 60 0 0 1 -90 10 a 50 50 0 0 1 -60 -100 Z" fill="url(#leafGrad)" />
+          </g>
+
+          <!-- Tag 1 (BÌNH AN) - Far Left, Low -->
+          <g class="wish-tag" id="tag-1" transform="translate(180, 310)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="110" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 110)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: BÌNH AN -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="24">B</text>
+                  <text x="15" y="32">Ì</text>
+                  <text x="15" y="40">N</text>
+                  <text x="15" y="48">H</text>
+                  <text x="15" y="56">A</text>
+                  <text x="15" y="64">N</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 2 (NỖ LỰC) - Mid-Left, Low -->
+          <g class="wish-tag" id="tag-2" transform="translate(270, 335)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="100" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 100)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: NỖ LỰC -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="24">N</text>
+                  <text x="15" y="32">Ỗ</text>
+                  <text x="15" y="40">L</text>
+                  <text x="15" y="48">Ự</text>
+                  <text x="15" y="56">C</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 3 (NIỀM TIN) - Mid-Left, High -->
+          <g class="wish-tag" id="tag-3" transform="translate(330, 225)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="85" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 85)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: NIỀM TIN -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="22">N</text>
+                  <text x="15" y="29">I</text>
+                  <text x="15" y="36">Ê</text>
+                  <text x="15" y="43">M</text>
+                  <text x="15" y="50">T</text>
+                  <text x="15" y="57">I</text>
+                  <text x="15" y="64">N</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 4 (BÌNH TĨNH) - Center, Low -->
+          <g class="wish-tag" id="tag-4" transform="translate(415, 290)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="110" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 110)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: BÌNH TĨNH -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="4.5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="18">B</text>
+                  <text x="15" y="25">Ì</text>
+                  <text x="15" y="32">N</text>
+                  <text x="15" y="39">H</text>
+                  <text x="15" y="48">T</text>
+                  <text x="15" y="55">Ĩ</text>
+                  <text x="15" y="62">N</text>
+                  <text x="15" y="69">H</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 5 (TỰ TIN) - Center, High -->
+          <g class="wish-tag" id="tag-5" transform="translate(485, 195)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="85" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 85)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: TỰ TIN -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="24">T</text>
+                  <text x="15" y="32">Ự</text>
+                  <text x="15" y="42">T</text>
+                  <text x="15" y="50">I</text>
+                  <text x="15" y="58">N</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 6 (ĐIỂM SỐ) - Mid-Right, High -->
+          <g class="wish-tag" id="tag-6" transform="translate(620, 185)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="80" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 80)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: ĐIỂM SỐ -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="22">Đ</text>
+                  <text x="15" y="30">I</text>
+                  <text x="15" y="38">Ể</text>
+                  <text x="15" y="46">M</text>
+                  <text x="15" y="54">S</text>
+                  <text x="15" y="62">Ố</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 7 (ĐỒNG HÀNH) - Mid-Right, Low -->
+          <g class="wish-tag" id="tag-7" transform="translate(570, 275)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="110" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 110)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: ĐỒNG HÀNH -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="4.5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="18">Đ</text>
+                  <text x="15" y="25">Ồ</text>
+                  <text x="15" y="32">N</text>
+                  <text x="15" y="39">G</text>
+                  <text x="15" y="48">H</text>
+                  <text x="15" y="55">À</text>
+                  <text x="15" y="62">N</text>
+                  <text x="15" y="69">H</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Tag 8 (MAY MẮN) - Far Right, Low -->
+          <g class="wish-tag" id="tag-8" transform="translate(690, 290)">
+            <g class="tag-swing-container">
+              <line class="tag-string" x1="0" y1="0" x2="0" y2="120" stroke="#704e38" stroke-width="1.5" />
+              <g class="tag-body" transform="translate(-15, 120)">
+                <rect width="30" height="75" rx="3" fill="url(#tagGrad)" filter="url(#softGlow)" />
+                <circle cx="15" cy="5" r="2.5" fill="#c93b2b" />
+                <!-- Vertical Title text: MAY MẮN -->
+                <g class="tag-text" font-family="'Quicksand', sans-serif" font-size="5" font-weight="bold" fill="#7a4b30" text-anchor="middle" opacity="0.8">
+                  <text x="15" y="22">M</text>
+                  <text x="15" y="30">A</text>
+                  <text x="15" y="38">Y</text>
+                  <text x="15" y="48">M</text>
+                  <text x="15" y="56">Ắ</text>
+                  <text x="15" y="64">N</text>
+                </g>
+                <rect class="click-area" x="-5" y="0" width="40" height="85" fill="black" opacity="0" cursor="pointer" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Floating lantern lights around the tree for magical ambiance -->
+          <g class="glowing-lanterns">
+            <circle class="lantern l1" cx="170" cy="220" r="4" fill="#ffeaa7" filter="url(#glow)" />
+            <circle class="lantern l2" cx="280" cy="150" r="5" fill="#fff9db" filter="url(#glow)" />
+            <circle class="lantern l3" cx="480" cy="110" r="3" fill="#ffeaa7" filter="url(#glow)" />
+            <circle class="lantern l4" cx="600" cy="160" r="6" fill="#fff9db" filter="url(#glow)" />
+            <circle class="lantern l5" cx="720" cy="230" r="4" fill="#ffeaa7" filter="url(#glow)" />
+            <circle class="lantern l6" cx="370" cy="250" r="5" fill="#fff9db" filter="url(#glow)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Glassmorphic Container for comforting messages (matching the reference UI) -->
+      <div class="message-box-wrapper">
+        <div class="glass-message-box" id="messageBox">
+          <button class="close-message-btn" id="closeMessageBtn" title="Đóng lời chúc">
+            <i class="fas fa-times"></i>
+          </button>
+          <p class="message-content" id="messageContent">
+          Xin chào Na iu của tớ nhoo ! tớ là Minh Anh đây, tớ biết là Na đang buồn và tớ cũng biết là Na đã trải qua một khoảng thời gian khó khăn vừa rồi,nên tớ có vài điều muốn nói với Na nè !!!
+          </p>
+        </div>
+        <p class="instruction-sub">(Mỗi lần chạm là một lời chúc may mắn mới)</p>
+      </div>
+      
+    </div>
+
+    <!-- Bottom Interactive Guidance Panel -->
+    <footer class="app-footer">
+      <div class="action-hint" id="actionHintBtn">
+        <span class="arrow-up-glow">▲</span>
+        <span class="action-text">CHẠM BÙA ĐỂ NHẬN LỜI CHÚC</span>
+        <span class="arrow-up-glow">▲</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript logic link -->
+  <script src="script.js?v=2"></script>
+</body>
+</html>

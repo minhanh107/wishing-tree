@@ -1,0 +1,572 @@
+/* CSS Reset and Core Theme Variables */
+:root {
+  --bg-gradient: linear-gradient(135deg, #050a18 0%, #081a2e 40%, #0d3846 100%);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --gold-glow: 0 0 15px rgba(255, 213, 153, 0.8), 0 0 30px rgba(255, 213, 153, 0.4);
+  --cyan-glow: 0 0 20px rgba(78, 204, 255, 0.6), inset 0 0 10px rgba(78, 204, 255, 0.3);
+  --glass-bg: rgba(10, 35, 55, 0.45);
+  --glass-border: 1px solid rgba(78, 204, 255, 0.45);
+  --font-family-body: 'Quicksand', sans-serif;
+  --font-family-serif: 'Dancing Script', cursive;
+  --font-family-title: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background Starry Canvas */
+#starryCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* App Container Layout */
+.app-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* Header Styles */
+.app-header {
+  text-align: center;
+  pointer-events: none;
+  animation: fadeInDown 1.5s ease-out;
+  width: 100%;
+}
+
+.title-main {
+  font-family: var(--font-family-title);
+  font-weight: 300;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  background: linear-gradient(to right, #ffffff, #e0f2fe, #bae6fd, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .title-main {
+    font-size: 1.3rem;
+    padding: 0 10px;
+  }
+}
+
+/* Music Control Icon */
+.music-control {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.music-control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.music-control i {
+  color: #bae6fd;
+  font-size: 1.1rem;
+}
+
+.music-control.playing i {
+  color: #ffeaa7;
+  text-shadow: 0 0 10px rgba(255, 234, 167, 0.8);
+  animation: musicPulse 1.2s infinite alternate;
+}
+
+/* Scene and Tree Container */
+.scene-container {
+  flex: 1;
+  width: 100%;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.tree-wrapper {
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  aspect-ratio: 4/3;
+  margin-top: -2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 15px rgba(10, 50, 60, 0.5));
+}
+
+#wishingTree {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Swaying animations for foliage classes */
+.leaf-cluster {
+  transform-origin: center bottom;
+  animation: foliageSway 8s ease-in-out infinite alternate;
+}
+
+.leaf-c1 { animation-duration: 7s; animation-delay: -1s; }
+.leaf-c2 { animation-duration: 9s; animation-delay: -3s; }
+.leaf-c3 { animation-duration: 8s; animation-delay: -0.5s; }
+.leaf-c4 { animation-duration: 9.5s; animation-delay: -2s; }
+.leaf-c5 { animation-duration: 7.5s; animation-delay: -4s; }
+
+/* Swaying animations for the Hanging Wish Tags */
+.tag-swing-container {
+  transform-origin: 0px 0px; /* Pendulum action from attachment point */
+  animation: tagSway 4s ease-in-out infinite alternate;
+}
+
+#tag-1 .tag-swing-container { animation-duration: 4.8s; animation-delay: -0.2s; }
+#tag-2 .tag-swing-container { animation-duration: 4.2s; animation-delay: -1.5s; }
+#tag-3 .tag-swing-container { animation-duration: 5.2s; animation-delay: -0.8s; }
+#tag-4 .tag-swing-container { animation-duration: 4.0s; animation-delay: -2.3s; }
+#tag-5 .tag-swing-container { animation-duration: 4.6s; animation-delay: -3.1s; }
+#tag-6 .tag-swing-container { animation-duration: 4.4s; animation-delay: -1.2s; }
+#tag-7 .tag-swing-container { animation-duration: 5.0s; animation-delay: -1.9s; }
+
+/* Glowing tags styling */
+.wish-tag {
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center;
+  transform-box: fill-box;
+  cursor: pointer;
+}
+
+.wish-tag rect {
+  stroke: rgba(255, 215, 153, 0.2);
+  stroke-width: 0.5;
+  transition: all 0.3s ease;
+}
+
+/* Pause sway animation on hover or when active to prevent jitter and make clicking easy */
+.wish-tag:hover .tag-swing-container,
+.wish-tag.active .tag-swing-container {
+  animation-play-state: paused;
+}
+
+.wish-tag:hover {
+  filter: drop-shadow(0 0 20px rgba(255, 213, 153, 0.95));
+}
+
+.wish-tag.active {
+  transform: scale(1.15) !important;
+  filter: drop-shadow(0 0 25px rgba(255, 234, 167, 1));
+}
+
+.wish-tag.active rect {
+  fill: #ffffff;
+  stroke: #ff9f43;
+  stroke-width: 1;
+}
+
+.click-area {
+  cursor: pointer;
+}
+
+/* Floating lantern animations */
+.lantern {
+  animation: lanternGlow 3s ease-in-out infinite alternate, lanternFloat 6s ease-in-out infinite alternate;
+}
+
+.l1 { animation-delay: 0s; }
+.l2 { animation-delay: -1s; }
+.l3 { animation-delay: -2s; }
+.l4 { animation-delay: -0.5s; }
+.l5 { animation-delay: -1.5s; }
+.l6 { animation-delay: -2.5s; }
+
+/* Glassmorphic message container overlaying the tree trunk */
+.message-box-wrapper {
+  position: absolute;
+  bottom: 2%;
+  width: 90%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+.glass-message-box {
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: var(--glass-border);
+  border-radius: 16px;
+  padding: 1.25rem 2rem;
+  box-shadow: var(--cyan-glow);
+  text-align: center;
+  position: relative;
+  overflow: visible;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0);
+}
+
+.glass-message-box.hidden {
+  display: none;
+}
+
+.glass-message-box::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transform: rotate(45deg);
+  transition: all 0.8s;
+  pointer-events: none;
+}
+
+.glass-message-box.pop {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(78, 204, 255, 0.8), inset 0 0 15px rgba(78, 204, 255, 0.5);
+  border-color: rgba(78, 204, 255, 0.85);
+}
+
+.message-content {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 2rem;
+}
+
+/* Close Button */
+.close-message-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #bae6fd;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 30;
+}
+
+.close-message-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffeaa7;
+  transform: scale(1.1);
+}
+
+.close-message-btn:active {
+  transform: scale(0.95);
+}
+
+.instruction-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Footer Section */
+.app-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+  margin-top: 1rem;
+}
+
+.action-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-hint:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.action-text {
+  font-family: var(--font-family-title);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #fff9db;
+  text-shadow: 0 0 8px rgba(255, 213, 153, 0.6);
+}
+
+.arrow-up-glow {
+  color: #ffd599;
+  font-size: 0.75rem;
+  animation: bounceArrow 1.5s infinite;
+  text-shadow: 0 0 8px rgba(255, 213, 153, 0.8);
+}
+
+.arrow-up-glow:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Particle Effects container created in JS */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,234,167,1) 0%, rgba(255,213,153,0.5) 70%, rgba(255,255,255,0) 100%);
+  border-radius: 50%;
+  z-index: 50;
+  animation: floatOut 1.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+/* Animations Keyframes */
+@keyframes foliageSway {
+  0% { transform: rotate(-1.5deg) skewX(-0.5deg); }
+  100% { transform: rotate(1.5deg) skewX(0.5deg); }
+}
+
+@keyframes tagSway {
+  0% { transform: rotate(-3.5deg); }
+  100% { transform: rotate(3.5deg); }
+}
+
+@keyframes lanternFloat {
+  0% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-5px) translateX(3px); }
+  100% { transform: translateY(5px) translateX(-3px); }
+}
+
+@keyframes lanternGlow {
+  0% { opacity: 0.5; filter: drop-shadow(0 0 4px #ffeaa7) blur(1px); }
+  100% { opacity: 1; filter: drop-shadow(0 0 12px #ffd599) blur(0.5px); }
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes musicPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes floatOut {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--mx), var(--my)) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 500px) {
+  .app-container {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+  .tree-wrapper {
+    margin-top: -1rem;
+    max-width: 100%;
+  }
+  .glass-message-box {
+    padding: 1rem 1.25rem;
+  }
+  .message-content {
+    font-size: 0.95rem;
+    min-height: 65px;
+  }
+  .action-text {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+  .music-control {
+    top: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Audio Permission Modal */
+.audio-permission-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.audio-permission-modal.hidden {
+  display: none;
+}
+
+.audio-modal-content {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--cyan-glow);
+  max-width: 400px;
+  animation: slideUp 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.audio-modal-content h2 {
+  font-family: var(--font-family-title);
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  color: #ffeaa7;
+}
+
+.audio-modal-content p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.allow-audio-btn {
+  background: linear-gradient(135deg, #ffeaa7, #ffd599);
+  color: #050a18;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 213, 153, 0.4);
+  font-family: var(--font-family-title);
+  letter-spacing: 1px;
+}
+
+.allow-audio-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 213, 153, 0.6);
+}
+
+.allow-audio-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
