@@ -32,16 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('touchstart', startMusic);
   document.addEventListener('keydown', startMusic);
 
-  // --- List of comforting messages (7 items in Vietnamese) ---
+  // --- List of comforting messages (7 items in Vietcúnmese) ---
   const messages = [
-          "Xin chào Na iu của tớ nhoo ! tớ là Minh Anh đây, tớ biết là Na đang buồn và tớ cũng biết là Na đã trải qua một khoảng thời gian khó khăn vừa rồi, tớ có vài điều muốn nói với Na nè !!!",
-            "Na ơi, cậu tuyệt vời lắm đấy cậu biết không? Vì thế nên đừng khóc và tự cố gắng vượt qua đau khổ của bản thân nữa, đừng khóc đêm nhiều nữa, tớ bảo ruiii mắt cậu yếu lắm giờ khóc nhiều nữa là mắt đau lắm 🥺 Cậu còn rất nhiều điểm tốt, cậu xứng đáng với những điều hạnh phúc hơn mà cậu chưa tìm ra đó. Hãy khóc vì cậu thật sự đã hạnh phúc cậu nhé, ôm lấy cậu sau mọi tan vỡ sẽ là nơi ấm áp. Tớ tin là như vậy 💕",
-            "Tớ tự hào vì Na lắm. Tớ biết không phải ai cũng biết cậu đã trải qua những gì, đã cố gắng ra sao để đối mặt với nỗi buồn ấy. Nó khiến tâm trạng, sức khỏe của cậu tệ đi rất nhiều nhưng cậu vẫn mạnh mẽ vượt qua nó. Tớ chỉ mong sau quãng thời gian không mấy tốt đẹp vừa qua, câu có thể hạnh phúc, bình an và sống tốt hơn. Vì ai cũng xứng đáng được hạnh phúc hết đúng honggg, cậu cũng vậy mà 💞",
-            "Đừng vì một đoạn tình dở dang mà để lòng mình rối ren mãi nhé Na ơi 💢 Tớ nghĩ là hạnh phúc không đến từ việc sở hữu tất cả, mà đến từ việc sống trọn từng khoảng khắc, biết ơn những gì còn đang bên cạnh cậu, và nhẹ lòng với những gì đã rời đi cậu nhé 💓 Và khi cậu yếu lòng, hãy nhớ tớ cũng đang thương cậu lắm ...",
-            "Xin cậu đừng khóc vì những lần đổ vỡ trong lòng, ở nơi nào đó tớ cũng thấy xót lắm ... Tớ mong hoa sẽ mọc lên ở những nơi buồn bã nhất trong cậu. Mong nắng sẽ dịu dàng sưởi ấm suốt chặng đường cậu đi ☀️. Ráng lên nhe, tớ sẽ luôn ở phía sau ủng hộ cậu vô điều kiện mọi thứ cậu làm, trừ việc bỏ cuộc và rơi nước mắt vì những điều không xứng đáng thuiii.",
-            "Tớ biết trong cậu có nhiều những muộn phiền. Tớ vẫn sẽ lắng nghe cậu, nhưng tớ không giỏi đưa ra lời khuyên đâu, tớ chỉ muốn nói là tớ luôn ở đây, sẵn sàng lắng nghe cậu bất cứ khi nào cậu cần một người bạn để chia sẻ những bận lòng của mình nè. Tớ thích được thấy hình ảnh mỗi lúc Na cười lắm, nên là hãy cười nhiều hơn nhéee. Mong mặt trời sẽ lại chiếu sáng tâm hồn cậu và xóa đi hết những nỗi buồn đó nhé 🫂",
-            "Mong cậu có thể ngừng mang theo nỗi buồn cũ vào hành trình mới. Hãy để những giọt nước mắt đã khô hóa thành sao trời dẫn lối đoạn đường tiếp theo cậu đi nhé Na oiii ... tớ sẽ đồng hành cùng cậu 🫂",
-            "Cuối cùng là ... nói sao nhỉ, tớ thật sự có tình cảm với Na nhiều lắm, cũng không rõ là có từ bao giờ nhưng mà tớ nghĩ là khó cũng lớn lớn á ... tớ muốn ở cạnh Na lắm lắm ! Mong là khi nào cậu quên được mọi thứ, move on được thì cậu tìm tớ nhé ! tớ luôn sẵn sàng ở đây đợi cậu ạ ^^ hạnh phúc, khỏe mạnh, vui vẻ và bình an Na nhé 💓"
+          "Xin chào cún iu của anh nhoo ! anh là Minh Anh đây, anh biết là cún đang buồn anh và anh cũng biết là cún đang siu siu khó chịu, nhưng mà khoan đã !!! Anh có vài điều muốn nói với cún nè !!!",
+            "Lâu lắm rùi anh mới có dịp viết cái gì đó cho cún ha ... hmm sao nhỉ tự nhiên ngại quá aiss 🥺 Thui nhưng mà đầu tiên anh muốn nói là anh iu cún, iu em siu nhiều luôn ấy ạ ... giữa 2 mình xảy ra nhiều chuyện quá cún nhờ, cứ chia ly rồi lại hợp ... Chắc là vì thế nên em nghĩ rằng tình cảm trong anh đã cạn nhưng mà anh muốn nói với cún là đến tận bây giờ anh vẫn không thể nào quên cảm giác khi mỗi khi gọi tên em trong lòng, như đang gọi về nơi thân thuộc lắm, mỗi khi nghĩ đến Vi là anh có cảm giác như được về nhà ấy, siêu gần gũi yên bình luôn ... Chắc có lẽ trong anh từ lâu, Vi đã làm gia đình của anh, là nơi anh trở về ruiii 🏡",
+            "Người ta vẫn nói, sống một đời dài như vậy làm sao có thể đi qua mà không thương, không nhớ, không để một ai đó ở lại trong tim. Vì từng có em nên những ngày bình thường của anh cũng trở nên khác đi, vì từng quen em có em nên những khoảng lặng bỗng dài hơn anh tưởng ...",
+            "Anh biết anh toàn làm cún thúi buồn thui huhu ... anh không dám nói mình sẽ thay đổi hoàn toàn. Nhưng anh biết, nếu có một cơ hội anh sẽ chọn cách yêu dịu dàng hơn đủ để anh và cún cảm thấy bình yên ... Vì anh vẫn còn thương, vẫn còn nhớ, và vì giữa rất nhiều người, anh vẫn muốn là người được ở bên em 💕",
+            "Anh không chắc cái gì gọi là 'đúng người' có thật không, nhưng nếu có, thì cảm giác anh có với em là thứ gần nhất với điều đó 🥺 Ngày trước khoảng thời gian 2 mình kết thúc với nhau, anh thật sự buồn lắm, đến mức suy sụp, mỗi ngày với anh trôi qua nó trống rỗng lắm luôn, thời gian sau nó nguôi ngoai được 1 xíu nhưng cứ mỗi khi nghĩ tới tên em thui là tim anh lại nhói đi mất 1 nhịp ... những lúc như thế anh cũng không biết phải làm sao cả huhu 💔",
+            "Anh biết trong em có nhiều những muộn phiền. anh vẫn sẽ lắng nghe em, nhưng anh không giỏi đưa ra lời khuyên đâu, anh chỉ muốn nói là anh luôn ở đây, sẵn sàng lắng nghe em bất cứ khi nào em cần một người ở cạnh để chia sẻ những bận lòng của mình nè. anh thích được thấy hình ảnh mỗi lúc cún cười lắm, nên là hãy cười nhiều hơn nhéee. Mong mặt trời sẽ lại chiếu sáng tâm hồn em và xóa đi hết những nỗi buồn đó nhé 🫂",
+            "Anh biết dạo này em hay im lặng. Em không nói ra nhưng mà anh vẫn cảm nhận được ... chắc là cún đang buồn với thất vọng về anh lắm, kiểu như nghĩ anh thay đổi nhiều quá so với lúc trước đúng hong huhu ... anh cũng thấy có lỗi lắm, muốn nói xin lỗi em nhưng không biết làm sao để em thấy nguôi ngoai hơn cả í huhu ... thật lòng là anh vẫn thương cún nhiều lắm 😭",
+            "Cuối cùng là ... nói sao nhỉ, anh thật sự thương cún nhiều lắm. Không biết là cả 2 có thể đồng hành cùng nhau bao lâu, anh sẽ được nhìn em đến khi nào vì chẳng thể nói trước được điều gì vì đơn giản chúng mình là 2 người khác biệt hoàn toàn mà nên đôi khi không hiểu nhau ... Nhưng trong hiện tại, anh chắc chắn sẽ luôn ở cạnh em, ủng hộ và yêu thương cún bằng tất cả những gì anh có 💞 Vậy nên phải luôn thật hạnh phúc, vui vẻ, khỏe mạnh và bình an nhaaaa ! Cảm ơn cún đã đến bên đời anh, đã ở cạnh bên anh những ngày tháng nhẹ nhàng yên bình nhất 💓 anh iu cún nhìuuu ạaa 💞"
   ];
 
   let activeAudioCtx = null;
@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       dryGain.connect(masterGain);
       wetGain.connect(masterGain);
-      masterGain.connect(activeAudioCtx.destination);
+      masterGain.connect(activeAudioCtx.desticúntion);
       
       wetGain.gain.setValueAtTime(0.3, now);
       
@@ -335,12 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Spawn glowing canvas particles
     let burstX, burstY;
     if (event) {
-      // Use exact mouse position translated to canvas coordinates
+      // Use exact mouse position translated to canvas coordicúntes
       const rect = canvas.getBoundingClientRect();
       burstX = event.clientX - rect.left;
       burstY = event.clientY - rect.top;
     } else {
-      // Fallback: estimate tag coordinates on screen
+      // Fallback: estimate tag coordicúntes on screen
       const tagBBox = tagElement.getBoundingClientRect();
       const rect = canvas.getBoundingClientRect();
       burstX = (tagBBox.left + tagBBox.width / 2) - rect.left;

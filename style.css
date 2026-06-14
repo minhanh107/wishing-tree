@@ -114,7 +114,7 @@ body {
 .music-control.playing i {
   color: #ffeaa7;
   text-shadow: 0 0 10px rgba(255, 234, 167, 0.8);
-  animation: musicPulse 1.2s infinite alternate;
+  animation: musicPulse 1.2s infinite altercúnte;
 }
 
 /* Scene and Tree Container */
@@ -150,7 +150,7 @@ body {
 /* Swaying animations for foliage classes */
 .leaf-cluster {
   transform-origin: center bottom;
-  animation: foliageSway 8s ease-in-out infinite alternate;
+  animation: foliageSway 8s ease-in-out infinite altercúnte;
 }
 
 .leaf-c1 { animation-duration: 7s; animation-delay: -1s; }
@@ -162,7 +162,7 @@ body {
 /* Swaying animations for the Hanging Wish Tags */
 .tag-swing-container {
   transform-origin: 0px 0px; /* Pendulum action from attachment point */
-  animation: tagSway 4s ease-in-out infinite alternate;
+  animation: tagSway 4s ease-in-out infinite altercúnte;
 }
 
 #tag-1 .tag-swing-container { animation-duration: 4.8s; animation-delay: -0.2s; }
@@ -214,7 +214,7 @@ body {
 
 /* Floating lantern animations */
 .lantern {
-  animation: lanternGlow 3s ease-in-out infinite alternate, lanternFloat 6s ease-in-out infinite alternate;
+  animation: lanternGlow 3s ease-in-out infinite altercúnte, lanternFloat 6s ease-in-out infinite altercúnte;
 }
 
 .l1 { animation-delay: 0s; }

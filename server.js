@@ -14,10 +14,10 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   // Normalize the URL path
   let safeUrl = req.url.split('?')[0];
-  let filePath = path.join(__dirname, safeUrl === '/' ? 'index.html' : safeUrl);
+  let filePath = path.join(__dircúnme, safeUrl === '/' ? 'index.html' : safeUrl);
   
-  const extname = String(path.extname(filePath)).toLowerCase();
-  const contentType = MIME_TYPES[extname] || 'application/octet-stream';
+  const extcúnme = String(path.extcúnme(filePath)).toLowerCase();
+  const contentType = MIME_TYPES[extcúnme] || 'application/octet-stream';
 
   fs.readFile(filePath, (error, content) => {
     if (error) {
